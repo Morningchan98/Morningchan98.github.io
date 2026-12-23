@@ -382,13 +382,12 @@ h1, h2, h3, h4, p { margin-top: 0; }
 /* =========================================================
    成果
    ========================================================= */
-.ach-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 22px; align-items: start; }
-.ach-side { display: flex; flex-direction: column; gap: 22px; }
+.ach-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
 .ach-block {
   background: var(--card); border: 1px solid var(--line); border-radius: 24px;
   padding: 30px 32px; box-shadow: var(--shadow-sm);
 }
-.ach-block.projects { grid-column: 1 / -1; }
+.ach-block.papers, .ach-block.projects { grid-column: 1 / -1; }
 .ach-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
 .ach-head h3 { font-family: var(--serif); font-size: 1.24rem; margin: 0; letter-spacing: .04em; display: flex; align-items: center; gap: 11px; }
 .ach-head h3::before { content: ""; width: 4px; height: 1.05em; border-radius: 2px; background: var(--accent); }
@@ -414,12 +413,21 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .pub-empty svg { flex: none; width: 22px; height: 22px; color: var(--accent); margin-top: 3px; }
 .pub-empty strong { display: block; color: var(--ink); font-weight: 500; margin-bottom: 2px; }
 .pub-list { display: flex; flex-direction: column; }
-.pub-item { padding: 16px 0; border-top: 1px solid var(--line); }
-.pub-item:first-child { border-top: 0; padding-top: 2px; }
-.pub-title { font-family: var(--serif); font-size: 1.04rem; font-weight: 600; line-height: 1.6; margin: 0 0 5px; color: var(--ink); }
-.pub-meta { margin: 0; font-size: .85rem; color: var(--muted); line-height: 1.7; }
-.pub-meta em { font-style: normal; color: var(--accent); font-weight: 500; }
-.pub-doi { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(14, 107, 99, .35); margin-left: 4px; }
+.pub-item { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 20px; padding: 22px 0; border-top: 1px solid var(--line); }
+.pub-item:first-child { border-top: 0; padding-top: 6px; }
+.pub-year { font-family: var(--serif); font-weight: 700; font-size: 1.02rem; color: var(--accent); letter-spacing: .02em; padding-top: 4px; }
+.pub-title { font-family: var(--serif); font-size: 1.08rem; font-weight: 600; line-height: 1.55; margin: 0 0 7px; color: var(--ink); }
+.pub-authors { margin: 0 0 8px; font-size: .85rem; color: var(--muted); line-height: 1.7; }
+.pub-self { color: var(--ink-2); font-weight: 500; }
+.pub-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0; font-size: .86rem; color: var(--muted); line-height: 1.7; }
+.pub-venue { font-family: var(--serif); font-style: italic; color: var(--ink-2); font-size: .95rem; }
+.pub-badge {
+  font-style: normal; font-family: var(--sans); font-size: .72rem; letter-spacing: .04em;
+  color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(14, 107, 99, .2);
+  padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+}
+.pub-doi { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(14, 107, 99, .35); font-family: var(--mono); font-size: .78rem; }
+.pub-doi:hover { border-bottom-color: var(--accent); }
 
 .mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .mini-stats > div { border-radius: 16px; padding: 18px; background: var(--bg); border: 1px solid var(--line); }
@@ -503,7 +511,7 @@ footer { border-top: 1px solid var(--line); padding: 32px 0 44px; }
   .about-grid { grid-template-columns: 1fr; gap: 36px; }
   .info-card { position: static; }
   .ach-grid { grid-template-columns: 1fr; }
-  .ach-block.projects { grid-column: auto; }
+  .ach-block.papers, .ach-block.projects { grid-column: auto; }
   .r-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 860px) {
@@ -537,6 +545,8 @@ footer { border-top: 1px solid var(--line); padding: 32px 0 44px; }
   .r-card::before { left: 22px; }
   .r-card:hover::before { width: calc(100% - 44px); }
   .ach-block { padding: 24px 22px; }
+  .pub-item { grid-template-columns: 1fr; gap: 4px; padding: 18px 0; }
+  .pub-year { font-size: .92rem; padding-top: 0; }
   .about-text .lead { font-size: 1.08rem; }
   .contact-card { padding: 46px 26px; border-radius: 26px; }
   .contact-card h2 { font-size: 1.7rem; }
@@ -795,6 +805,7 @@ footer { border-top: 1px solid var(--line); padding: 32px 0 44px; }
           <div><dt>单位</dt><dd>中国石油大学（北京）· 石油工程学院</dd></div>
           <div><dt>方向</dt><dd>CO₂ 驱油与碳封存（CCUS）</dd></div>
           <div><dt>背景</dt><dd>计算机 × 油气工程 交叉</dd></div>
+          <div><dt>主页</dt><dd><a href="https://www.researchgate.net/profile/Mingcheng-Ni-2" target="_blank" rel="noopener">ResearchGate ↗</a></dd></div>
           <div><dt>邮箱</dt><dd><a href="mailto:853719342@qq.com">853719342@qq.com</a></dd></div>
         </dl>
       </aside>
@@ -905,11 +916,14 @@ footer { border-top: 1px solid var(--line); padding: 32px 0 44px; }
           <h3>学术论文</h3>
           <span class="ach-badge">12 篇 · 第一 / 学生第一作者 6 篇</span>
         </div>
-        <p class="ach-note">代表性成果发表于以下期刊，研究内容涵盖 CO₂ 混相驱机理、低渗储层孔喉动用与 CCUS 相关方向。</p>
+        <p class="ach-note">研究成果发表于 <em>Process Safety and Environmental Protection</em>、<em>Natural Gas Industry B</em>、<em>Energy &amp; Fuels</em>、<em>ACS Omega</em>、<em>Processes</em> 等期刊，部分工作发表于 SPE、OTC 等国际会议。</p>
         <div class="journal-chips" aria-label="代表性期刊">
-          <span>Petroleum Science</span>
           <span>Process Safety and Environmental Protection</span>
           <span>Natural Gas Industry B</span>
+          <span>Energy &amp; Fuels</span>
+          <span>ACS Omega</span>
+          <span>Processes</span>
+          <span>SPE / OTC</span>
         </div>
 
         <!-- 论文列表：由页面底部 DATA.publications 自动渲染 -->
@@ -923,41 +937,40 @@ footer { border-top: 1px solid var(--line); padding: 32px 0 44px; }
         </div>
       </div>
 
-      <!-- 右侧栏 -->
-      <div class="ach-side">
-        <div class="ach-block" data-reveal>
-          <div class="ach-head">
-            <h3>专利与软著</h3>
+      <!-- 专利与软著 -->
+      <div class="ach-block" data-reveal>
+        <div class="ach-head">
+          <h3>专利与软著</h3>
+        </div>
+        <div class="mini-stats">
+          <div>
+            <strong>9</strong>
+            <span>项发明专利</span>
+            <small>已授权 4 项</small>
           </div>
-          <div class="mini-stats">
-            <div>
-              <strong>9</strong>
-              <span>项发明专利</span>
-              <small>已授权 4 项</small>
-            </div>
-            <div>
-              <strong>1</strong>
-              <span>项软件著作权</span>
-              <small>自主知识产权</small>
-            </div>
+          <div>
+            <strong>1</strong>
+            <span>项软件著作权</span>
+            <small>自主知识产权</small>
           </div>
         </div>
+      </div>
 
-        <div class="ach-block" data-reveal>
-          <div class="ach-head">
-            <h3>荣誉奖励</h3>
-          </div>
-          <ul class="honor-list">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.2 7 21l5-2.6L17 21l-1.5-7.8"/></svg>
-              <span>博士研究生国家奖学金</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.2 7 21l5-2.6L17 21l-1.5-7.8"/></svg>
-              <span>全国碳中和创新大赛 · 区域赛金奖</span>
-            </li>
-          </ul>
+      <!-- 荣誉奖励 -->
+      <div class="ach-block" data-reveal>
+        <div class="ach-head">
+          <h3>荣誉奖励</h3>
         </div>
+        <ul class="honor-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.2 7 21l5-2.6L17 21l-1.5-7.8"/></svg>
+            <span>博士研究生国家奖学金</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.2 7 21l5-2.6L17 21l-1.5-7.8"/></svg>
+            <span>全国碳中和创新大赛 · 区域赛金奖</span>
+          </li>
+        </ul>
       </div>
 
       <!-- 科研项目 -->
@@ -989,6 +1002,10 @@ footer { border-top: 1px solid var(--line); padding: 32px 0 44px; }
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
           853719342@qq.com
         </a>
+        <a class="btn btn-outline-light" href="https://www.researchgate.net/profile/Mingcheng-Ni-2" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>
+          ResearchGate
+        </a>
         <button class="btn btn-outline-light" id="copy-email" type="button" data-email="853719342@qq.com">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
           <span id="copy-label">复制邮箱</span>
@@ -1011,18 +1028,102 @@ footer { border-top: 1px solid var(--line); padding: 32px 0 44px; }
 /* =========================================================
    站点数据（修改这里即可自动更新页面）
    ---------------------------------------------------------
-   论文列表：往 publications 数组里添加条目，页面会自动渲染；
-   留空时显示“完整论文列表整理中”。条目示例：
-   {
-     title: "论文标题",
-     authors: "Ni, M., Zhang, S., …",
-     journal: "Petroleum Science",
-     year: 2026,
-     doi: "10.1016/j.petsci.2026.01.001"
-   }
+   论文列表：往 publications 数组里添加条目，页面会自动渲染。
+   字段说明：
+     title   论文标题（必填）
+     authors 作者列表，按 "Ni, M., Chen, H., & …" 格式书写，页面会自动加粗 "Ni, M."
+     journal 期刊 / 会议名称
+     year    年份
+     doi     DOI（可留空）
+     first   是否第一作者（true 时显示“第一作者”徽章）
+     kind    "conference" 时显示“会议论文”徽章
+   数据核对自 ResearchGate / OpenAlex（作者 ID: A5083398610）。
    ========================================================= */
 const DATA = {
-  publications: []
+  publications: [
+    {
+      title: "The impact of impurity gases on the evolution and stability of CO2 flooding fronts: Insights from thermodynamics, mass transfer and dynamic mechanisms",
+      authors: "Ni, M., Liu, X., Chen, H., Li, Y., Zhang, L., Xu, P., Li, Q., & Zhou, X.",
+      journal: "Natural Gas Industry B",
+      year: 2026,
+      doi: "10.1016/j.ngib.2026.09.002",
+      first: true
+    },
+    {
+      title: "A data-driven framework for fast and reliable leakage risk assessment in geological CO2 sequestration",
+      authors: "Ni, M., Liu, X., Chen, H., Xu, P., Li, Q., Yang, X., & Zhou, X.",
+      journal: "Process Safety and Environmental Protection",
+      year: 2026,
+      doi: "10.1016/j.psep.2026.109379",
+      first: true
+    },
+    {
+      title: "Mechanistic Insights into CO2 Miscible Front Migration and Efficiency Optimization in Offshore Complex Reservoirs",
+      authors: "Su, Y., Tang, E., Li, B., Zhou, W., Ni, M., & Chen, H.",
+      journal: "ACS Omega",
+      year: 2026,
+      doi: "10.1021/acsomega.5c13667"
+    },
+    {
+      title: "多尺度裂缝分级表征与多机制耦合的页岩油藏 CO2 吞吐增油机理及主控因素",
+      authors: "Xu, P., Chen, H., Ni, M., Liu, X., Yang, X., & Zhou, X.",
+      journal: "天然气勘探与开发",
+      year: 2026
+    },
+    {
+      title: "Quantitative Study of CO2 Huff-N-Puff Enhanced Oil Recovery in Shale Formation Using Online NMR and Core Simulation Technology",
+      authors: "Xu, P., Chen, H., & Ni, M.",
+      journal: "SPE Conference at Oman Petroleum & Energy Show",
+      year: 2025,
+      doi: "10.2118/224829-ms",
+      kind: "conference"
+    },
+    {
+      title: "Optimization of the Development Plan for CO2 Displacement Considering the Synergistic Effects of Oil Production and CO2 Storage in Low-Permeability Oil Reservoirs",
+      authors: "Liu, X., Chen, H., Yang, X., Li, Y., Xu, P., & Ni, M.",
+      journal: "Offshore Technology Conference (OTC)",
+      year: 2025,
+      doi: "10.4043/35529-ms",
+      kind: "conference"
+    },
+    {
+      title: "Prediction of CO2 Storage in Different Geological Conditions Based on Machine Learning",
+      authors: "Liu, M., Li, Z., Qi, J., Meng, Y., Zhou, J., Ni, M., Zhou, X., & Chen, H.",
+      journal: "Energy & Fuels",
+      year: 2024,
+      doi: "10.1021/acs.energyfuels.4c04274"
+    },
+    {
+      title: "Dynamic Characteristics and Storage Potential of Water-Alternating-CO2 in Low Permeability Reservoirs",
+      authors: "Wang, Z., Ge, Z., Lin, B., Zhao, H., Liu, H., Ni, M., Liu, X., Zhou, X., & Chen, H.",
+      journal: "Energy & Fuels",
+      year: 2024,
+      doi: "10.1021/acs.energyfuels.4c04089"
+    },
+    {
+      title: "Research on the Declining Trend of Shale Gas Production Based on Transfer Learning Methods",
+      authors: "Ni, M., Xin, X., Yu, G., Gong, Y., Liu, Y., & Xu, P.",
+      journal: "Processes",
+      year: 2023,
+      doi: "10.3390/pr11113105",
+      first: true
+    },
+    {
+      title: "Research on the Application of Integrated Learning Models in Oilfield Production Forecasting",
+      authors: "Ni, M., Xin, X., Yu, G., Liu, Y., & Gong, Y.",
+      journal: "ACS Omega",
+      year: 2023,
+      doi: "10.1021/acsomega.3c05422",
+      first: true
+    },
+    {
+      title: "Optimization Study of Injection and Production Parameters for Shallow- and Thin-Layer Heavy Oil Reservoirs with Nitrogen Foam-Assisted Steam Flooding",
+      authors: "Gong, Y., Xin, X., Yu, G., Ni, M., & Xu, P.",
+      journal: "Processes",
+      year: 2023,
+      doi: "10.3390/pr11102857"
+    }
+  ]
 };
 
 (function () {
@@ -1178,13 +1279,23 @@ const DATA = {
       pubEmpty.classList.add('hidden');
       pubList.classList.remove('hidden');
       pubList.innerHTML = pubs.map(function (p) {
-        const parts = [];
-        if (p.authors) parts.push(esc(p.authors));
-        if (p.journal) parts.push('<em>' + esc(p.journal) + '</em>');
-        if (p.year) parts.push(esc(p.year));
-        let meta = parts.join(' · ');
-        if (p.doi) meta += ' <a class="pub-doi" href="https://doi.org/' + encodeURI(p.doi) + '" target="_blank" rel="noopener">DOI ↗</a>';
-        return '<article class="pub-item"><h4 class="pub-title">' + esc(p.title) + '</h4><p class="pub-meta">' + meta + '</p></article>';
+        const title = esc(p.title).replace(/CO2/g, 'CO<sub>2</sub>');
+        const authors = p.authors
+          ? esc(p.authors).replace(/Ni, M\./g, '<strong class="pub-self">Ni, M.</strong>')
+          : '';
+        const meta = [];
+        if (p.journal) meta.push('<span class="pub-venue">' + esc(p.journal) + '</span>');
+        if (p.first) meta.push('<span class="pub-badge">第一作者</span>');
+        if (p.kind === 'conference') meta.push('<span class="pub-badge">会议论文</span>');
+        if (p.doi) meta.push('<a class="pub-doi" href="https://doi.org/' + encodeURI(p.doi) + '" target="_blank" rel="noopener">DOI ↗</a>');
+        return '<article class="pub-item">' +
+          '<div class="pub-year">' + esc(p.year || '') + '</div>' +
+          '<div class="pub-body">' +
+            '<h4 class="pub-title">' + title + '</h4>' +
+            (authors ? '<p class="pub-authors">' + authors + '</p>' : '') +
+            '<p class="pub-meta">' + meta.join('') + '</p>' +
+          '</div>' +
+        '</article>';
       }).join('');
     } else {
       pubList.classList.add('hidden');
