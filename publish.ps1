@@ -13,7 +13,7 @@ if (-not (Test-Path ".git")) {
 }
 
 $repo = "$GitHubUser.github.io"
-$url = "https://github.com/$GitHubUser/$repo.git"
+$url = "git@github.com:$GitHubUser/$repo.git"
 
 # 1. 配置远程仓库地址
 $remotes = @(git remote 2>$null)

@@ -7,24 +7,21 @@
 
 ## 一、如何更新线上内容
 
-### 方式 A：用 API 同步（推荐，本机 github.com:443 不通时也能用）
+本机已配置好免令牌推送：SSH 使用新生成的 ed25519 密钥（`~/.ssh/id_ed25519`，已加入 GitHub），并已写入 `~/.ssh/config` 走 `ssh.github.com:443`；本仓库 `origin` 指向 `git@github.com:Morningchan98/Morningchan98.github.io.git`，本地 `main` 已与远端对齐并跟踪 `origin/main`。
 
-让豆包助手把 `F:\My_web` 的改动同步到 GitHub 即可（走 `api.github.com`）。
-
-### 方式 B：用 git 推送（需要能访问 github.com 或已配置代理）
+### 改完内容后推送（在 `F:\My_web` 中）
 
 ```powershell
-.\publish.ps1                       # 默认推到 Morningchan98/Morningchan98.github.io
-.\publish.ps1 -GitHubUser 其他用户名  # 推到别的账号
+git add -A
+git commit -m "Update content"
+git push
 ```
 
-首次推送会弹出浏览器登录 GitHub 授权；若系统禁止运行本地脚本，可改用：
+也可以直接把改动交给豆包助手同步（助手通过 SSH 推送，1 分钟左右 Pages 自动重建生效）。
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\publish.ps1
-```
+`.\publish.ps1` 仍可用：它会设置好 SSH 远端并推送（可加 `-GitHubUser 其他用户名` 推到别的账号）。
 
-> 提示：线上是通过 API 首次发布的，若要让本地 git 与线上历史对齐，建议先 `git clone` 一份远端再在其上修改推送（或直接复制本地新文件覆盖）。
+> 备用方案：若 SSH 不可用，`api.github.com` 可通时也可用 GitHub API 的 Contents 接口更新文件（需要临时令牌）。
 
 ## 二、Pages 设置
 
