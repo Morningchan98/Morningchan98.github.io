@@ -30,6 +30,12 @@ git push
 ## 二、日常修改
 
 - **文字内容**：全部在 `index.html` 里，搜索对应文案直接修改。
+- **中英文切换**：右上角有 `EN / 中文` 按钮（在主题按钮左侧），选择结果记在浏览器 `localStorage['mn-lang']`；也可用网址参数直接指定语言：`?lang=en`（英文）、`?lang=zh`（中文）。默认中文。
+- **英文文案**：在 `index.html` 底部脚本里：
+  - `I18N_EN_HTML`：带 `data-i18n="key"` 的富文本块（首屏介绍、关于我三段、成果说明等）；
+  - `EN_TEXT`：普通文字，按**中文原文**一对一匹配英文（改了中文原文要同步改这里的 key）；
+  - `EN_ATTR`：`aria-label` 无障碍标签；
+  - 论文条目可选 `titleEn` / `journalEn` 字段：有则英文版显示英文，否则沿用原字段（当前中文期刊《天然气勘探与开发》那条已加）。
 - **论文列表**：已按 ResearchGate / OpenAlex 公开记录填入 `index.html` 底部 `DATA.publications`（11 条，含标题、作者、期刊、年份、DOI、第一作者 / 会议论文标记），页面自动渲染；要增删条目直接改这个数组即可。
 - **研究主页链接**：`关于我` 信息卡与 `联系` 区已链接到 ResearchGate 主页（`https://www.researchgate.net/profile/Mingcheng-Ni-2`）。
 - **统计数字**：搜索 `data-count`（首页数据条）与 `mini-stats`（专利 / 软著）修改。
